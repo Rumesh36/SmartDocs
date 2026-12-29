@@ -1,0 +1,27 @@
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+frontend/smartdocs-frontend/.env.development
+
+# Java and Maven
+**/target/
+*.class
+
+# Node
+**/node_modules/
+**/dist/
+
+# Eclipse
+**/.metadata/
+**/.classpath
+**/.project
+**/.settings/
+
+# Other IDEs and logs
+.idea/
+.vscode/
+*.iml
+*.log
+.DS_Store
+Thumbs.db
