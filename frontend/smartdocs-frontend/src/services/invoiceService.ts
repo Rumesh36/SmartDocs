@@ -75,3 +75,8 @@ export async function updateInvoice(
   const response = await apiClient.put<InvoiceResponse>(`/invoices/${id}`, payload);
   return response.data;
 }
+
+export async function deleteInvoice(id: string): Promise<void> {
+  assertApiBaseUrl();
+  await apiClient.delete(`/invoices/${id}`);
+}

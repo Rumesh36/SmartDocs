@@ -310,4 +310,9 @@ public class InvoiceService {
         }
         return null;
     }
+    @Transactional
+    public void deleteInvoice(UUID id) {
+        Invoice invoice = findInvoiceOrThrow(id);
+        invoiceRepository.delete(invoice);
+    }
 }

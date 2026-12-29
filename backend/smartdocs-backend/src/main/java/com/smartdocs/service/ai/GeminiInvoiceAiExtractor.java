@@ -213,7 +213,6 @@ public class GeminiInvoiceAiExtractor implements InvoiceAiExtractor {
             String responseBody = ex.getResponseBodyAsString();
 
             if (responseBody != null && !responseBody.isBlank()) {
-
                 JsonNode errorJson = objectMapper.readTree(responseBody);
 
                 String message = errorJson
@@ -227,7 +226,6 @@ public class GeminiInvoiceAiExtractor implements InvoiceAiExtractor {
                             : message;
                 }
             }
-
         } catch (Exception ignored) {
             // Keep the safe fallback message.
         }
@@ -242,8 +240,19 @@ public class GeminiInvoiceAiExtractor implements InvoiceAiExtractor {
         String note = "Gemini API request failed (HTTP "
                 + statusCode
                 + "): "
-                + apiMessage
-                + ". No automatic retry was performed; saved for manual review.";
+                + apiMessage;
+
+        if (statusCode == 401 || statusCode == 403) {
+            note += " Check GEMINI_API_KEY and its permissions.";
+        }
+
+        if (statusCode == 404) {
+            note += " Check whether the configured Gemini model '"
+                    + model
+                    + "' is available for your API key.";
+        }
+
+        note += " No automatic retry was performed; saved for manual review.";
 
         return new AiExtractionResult(
                 false,
